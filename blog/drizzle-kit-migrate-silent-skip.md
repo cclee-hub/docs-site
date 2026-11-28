@@ -130,7 +130,7 @@ done
 
 这条 owner 通道防的是「账本 vs 表结构」脱节；账本自身也会被改坏——`_journal.json` 的 `when` 被手改成未来时间戳后，账本水位 `max(created_at)` 把后续迁移永久压在下面，裸 SQL 文件不登记 journal 就永远不进 pending 名单。两个形态与修复见姊妹篇 [drizzle 迁移报成功却没执行？journal 水位与漏登记两个静默坑](/blog/drizzle-journal-future-timestamp-silent-skip)。
 
-同样的「迁移看似完成」家族，SQLAlchemy 那边有 [Alembic 三个迁移坑](/blog/alembic-migration-three-pitfalls)（async 引擎误用、版本链断链、改模型不建迁移）；表存在性、属主这类核对想系统化，可以看 [information_schema 审计孤儿表的思路](/blog/postgresql-information-schema-audit-orphan-tables)。
+schema 漂移（生产列在迁移链零定义、从零重建首启即崩）是「迁移看似完成」家族的第三类静默坑，排查与修复见 [数据库从零重建后服务首启即崩？Drizzle 迁移链 schema 漂移排查](/blog/drizzle-schema-drift-postgres-migration-crash)；SQLAlchemy 的 Alembic 也有同族三坑（async 引擎误用、版本链断链、改模型不建迁移）；表存在性、属主这类核对想系统化，可以看 [information_schema 审计孤儿表的思路](/blog/postgresql-information-schema-audit-orphan-tables)。
 
 <InfoBox variant="warning" title="注意事项">
 

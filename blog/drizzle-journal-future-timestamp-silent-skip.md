@@ -61,7 +61,7 @@ pnpm exec drizzle-kit generate --custom --name=departments
 
 ![迁移执行的账本判定与两个静默坑的位置](/images/blog/drizzle-journal-watermark-silent-skip.webp)
 
-防漏门命中过的实战记录：登记 0037 后 journal 37 条，部署重新识别出待应用 1 个，走「逐文件 psql ON_ERROR_STOP 直灌 + 服务器端 sha256 记账 + 属主与 policy 核对」的 owner 通道完成，账本 37/37 对齐。这套 owner 通道为什么替代了部署路径上的 drizzle-kit migrate（账本与表结构脱节的另一类坑），见姊妹篇 [drizzle-kit migrate 表没建？journal 静默跳过与迁移属主排查](/blog/drizzle-kit-migrate-silent-skip)——两篇合起来是这个迁移链路的完整账本地图：那篇讲账本与库的两本账，这篇讲账本自身怎么被改坏。
+防漏门命中过的实战记录：登记 0037 后 journal 37 条，部署重新识别出待应用 1 个，走「逐文件 psql ON_ERROR_STOP 直灌 + 服务器端 sha256 记账 + 属主与 policy 核对」的 owner 通道完成，账本 37/37 对齐。这套 owner 通道为什么替代了部署路径上的 drizzle-kit migrate（账本与表结构脱节的另一类坑），见姊妹篇 [drizzle-kit migrate 表没建？journal 静默跳过与迁移属主排查](/blog/drizzle-kit-migrate-silent-skip)——两篇合起来是这个迁移链路的完整账本地图：那篇讲账本与库的两本账，这篇讲账本自身怎么被改坏。账本之外还有第三类静默坑：schema 漂移——生产列在迁移链零定义、从零重建首启即崩，排查与修复见 [数据库从零重建后服务首启即崩？Drizzle 迁移链 schema 漂移排查](/blog/drizzle-schema-drift-postgres-migration-crash)。
 
 <InfoBox variant="warning" title="注意事项">
 
