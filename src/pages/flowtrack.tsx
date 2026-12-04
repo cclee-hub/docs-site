@@ -202,6 +202,8 @@ export default function FlowTrackLp(): React.ReactElement {
 
   const guideHref = '/docs/flowtrack-setup-guide';
   const overviewHref = '/docs/flowtrack';
+  // 演示环境：中英站共用同一入口（demo 应用自带语言切换），外链新标签页打开
+  const demoHref = 'https://demo.ft.ccleeai.com/apply';
   const ctaPrimary = t('flowtrackLp.ctaPrimary', '现在就开始');
   const cmpLabels = isZh ? ['以前', '现在'] : ['Before', 'Now'];
 
@@ -380,6 +382,15 @@ export default function FlowTrackLp(): React.ReactElement {
             <div className="cta-row">
               <a className="btn btn-primary" href={guideHref}>
                 {ctaPrimary}
+              </a>
+              <a
+                className="btn btn-ghost"
+                href={demoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('flowtrackLp.ctaDemo', '在线演示')}
+                <span aria-hidden="true"> ↗</span>
               </a>
               <a className="btn btn-ghost" href={overviewHref}>
                 {t('flowtrackLp.ctaSecondary', '先看产品说明')}

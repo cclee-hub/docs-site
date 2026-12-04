@@ -1429,6 +1429,9 @@
   "flowtrackLp.ctaPrimary": {
     "message": "Get started now"
   },
+  "flowtrackLp.ctaDemo": {
+    "message": "Live demo"
+  },
   "flowtrackLp.ctaSecondary": {
     "message": "See the product overview"
   },
