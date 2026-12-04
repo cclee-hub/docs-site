@@ -266,6 +266,7 @@
 /* ============ 二次 CTA ============ */
 .ftlp .final-cta { text-align: center; padding: 44px 0 10px; border-top: 1px solid var(--line); }
 .ftlp .final-cta p { color: var(--muted); margin: 10px 0 26px; font-size: 15px; }
+.ftlp .final-cta .cta-row { justify-content: center; }
 
 /* ============ 动效降级 ============ */
 @media (prefers-reduced-motion: reduce) {

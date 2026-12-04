@@ -202,8 +202,8 @@ export default function FlowTrackLp(): React.ReactElement {
 
   const guideHref = '/docs/flowtrack-setup-guide';
   const overviewHref = '/docs/flowtrack';
-  // 演示环境：中英站共用同一入口（demo 应用自带语言切换），外链新标签页打开
-  const demoHref = 'https://demo.ft.ccleeai.com/apply';
+  // 演示环境：中英站共用同一入口；应用侧暂无多语言机制（?lang= 不识别），仅带 utm 溯源；外链新标签页打开
+  const demoHref = 'https://demo.ft.ccleeai.com/apply?utm_source=flowtrack-lp';
   const ctaPrimary = t('flowtrackLp.ctaPrimary', '现在就开始');
   const cmpLabels = isZh ? ['以前', '现在'] : ['Before', 'Now'];
 
@@ -380,17 +380,17 @@ export default function FlowTrackLp(): React.ReactElement {
               )}
             </p>
             <div className="cta-row">
-              <a className="btn btn-primary" href={guideHref}>
-                {ctaPrimary}
-              </a>
               <a
-                className="btn btn-ghost"
+                className="btn btn-primary"
                 href={demoHref}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {t('flowtrackLp.ctaDemo', '在线演示')}
                 <span aria-hidden="true"> ↗</span>
+              </a>
+              <a className="btn btn-ghost" href={guideHref}>
+                {ctaPrimary}
               </a>
               <a className="btn btn-ghost" href={overviewHref}>
                 {t('flowtrackLp.ctaSecondary', '先看产品说明')}
@@ -925,9 +925,20 @@ export default function FlowTrackLp(): React.ReactElement {
           <section className="ft-sec final-cta">
             <h2>{t('flowtrackLp.cta2H2', '先拿一张真实工单试一遍')}</h2>
             <p>{t('flowtrackLp.cta2Sub', '10 分钟设置好，不用装软件，数据可导出。')}</p>
-            <a className="btn btn-primary" href={guideHref}>
-              {ctaPrimary}
-            </a>
+            <div className="cta-row">
+              <a
+                className="btn btn-primary"
+                href={demoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('flowtrackLp.ctaDemo', '在线演示')}
+                <span aria-hidden="true"> ↗</span>
+              </a>
+              <a className="btn btn-ghost" href={guideHref}>
+                {ctaPrimary}
+              </a>
+            </div>
           </section>
         </div>
       </main>
