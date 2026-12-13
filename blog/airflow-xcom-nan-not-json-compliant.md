@@ -171,6 +171,8 @@ def analyze_results(**context):
 
 不能。XCom 默认走 JSON 序列化，而 JSON 标准只有有限数字，没有 `NaN` / `Infinity`。正确做法是 push 前把 `NaN` 转成 `None`（对应 JSON `null`）。换成二进制对象序列化虽能绕过类型限制，但结果不可读、不跨进程/版本、还有反序列化安全风险，生产环境不推荐。
 
+XCom 序列化只是三个盲区之一——[Airflow 测试全绿、生产连挂？数据管道的三个静默测试盲区](/blog/airflow-tests-green-prod-fails)把 pd.Timestamp 卡 XCom、PG 列名折叠、psycopg2 % 占位符三个「替身绕过真实绑定」的坑整理成了一篇。
+
 ---
 
 <div className="my-8 p-6 rounded-xl border text-center">

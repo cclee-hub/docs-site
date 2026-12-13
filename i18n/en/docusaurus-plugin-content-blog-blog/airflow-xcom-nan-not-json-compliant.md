@@ -172,6 +172,8 @@ If the exception happens during XCom serialization, outside the task function's 
 
 No. XCom defaults to JSON serialization, and the JSON spec only has finite numbers — no `NaN` / `Infinity`. The right fix is to convert `NaN` to `None` (JSON `null`) before push. Switching to binary object serialization sidesteps the type limit but produces unreadable, non-portable values with deserialization security risk; not recommended for production.
 
+XCom serialization is only one of three blind spots — [Airflow Tests Pass but Production Fails? Three Blind Spots](/blog/airflow-tests-green-prod-fails) collects pd.Timestamp stuck at XCom, PostgreSQL column-name folding, and the psycopg2 % placeholder: three cases of the double skipping the layer that breaks.
+
 ---
 
 <div className="my-8 p-6 rounded-xl border text-center">

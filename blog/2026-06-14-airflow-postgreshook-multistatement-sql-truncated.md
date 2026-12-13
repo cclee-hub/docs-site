@@ -194,6 +194,8 @@ Airflow `DbApiHook.run` 和 `get_records` 接受 `list[str]` 参数会按顺序�
 
 逐字符扫描，仅在「非单引号内、非 `--` 行注释内」的顶层分号处切分。单引号字面量用 SQL 标准 `''` 转义；不要用 `str.split(';')`，会误切注释和字符串里的分号。如果用 `sqlparse.split`，注意 `strip_comments=True` 会丢掉注释原文。
 
+psycopg2 执行层的坑不只在多语句——[Airflow 测试全绿、生产连挂？数据管道的三个静默测试盲区](/blog/airflow-tests-green-prod-fails)里的 % 占位符解析同样发生在带参 execute，三个盲区同根因：测试替身绕过真实绑定。
+
 ---
 
 <div className="my-8 p-6 rounded-xl border text-center">

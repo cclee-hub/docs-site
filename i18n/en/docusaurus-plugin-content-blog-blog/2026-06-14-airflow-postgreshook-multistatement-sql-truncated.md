@@ -194,6 +194,8 @@ Pass `list[str]` instead of a single string. `DbApiHook.get_pandas_df` and `run`
 
 Scan character by character and split only at top-level semicolons outside single-quoted strings and `--` line comments. Single-quote literals use the SQL-standard `''` escape; do not use `str.split(';')`, it will mis-cut semicolons inside comments and strings. If you use `sqlparse.split`, note that `strip_comments=True` discards the original comment text.
 
+The psycopg2 execution layer has traps beyond multi-statement SQL — in [Airflow Tests Pass but Production Fails? Three Blind Spots](/blog/airflow-tests-green-prod-fails), the % placeholder parsing hits the same parameterized execute, and all three blind spots share one root cause: test doubles skipping the real binding.
+
 ---
 
 <div className="my-8 p-6 rounded-xl border text-center">
