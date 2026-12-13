@@ -114,6 +114,8 @@ Two guards, one per crash site. For word expansions use `${arr[@]+"${arr[@]}"}` 
 
 macOS ships `/bin/bash` 3.2.57 from 2007; Linux distributions ship 4.4+ (commonly 5.x). Bash 4.4 relaxed the empty-array behavior under `set -u`. Install bash 5.x via Homebrew to get Linux-identical behavior for local testing.
 
+Another Bash 3.2 trap in the same family: [Bash 3.2 unbound variable? A multibyte char right after $var](/blog/bash32-multibyte-varname-corruption) — quoted references need the same defense.
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">Independent developer, 24 years in e-commerce, focused on grounding AI in real business scenarios.</p>

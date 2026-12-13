@@ -114,6 +114,8 @@ macOS 系统自带的 `/bin/bash` 是 3.2.57（2007 年的版本），空数组�
 
 `${#undef[@]}` 引用未定义变量时，bash 3.2 与 5.x 都报 unbound variable——这是唯一跨版本通杀的炸点。把算式包进 `$( set +u; echo $(( … )) )`，既防未定义又对版本免疫。
 
+同一个 bash 3.2 的另一坑：[Bash 3.2 脚本 set -u 莫名崩溃？$var 紧跟全角字符吞首字节](/blog/bash32-multibyte-varname-corruption)——双引号里的变量引用同样要防。
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">独立开发者，24年电商行业实战经验，专注将AI能力落地于真实商业场景。</p>

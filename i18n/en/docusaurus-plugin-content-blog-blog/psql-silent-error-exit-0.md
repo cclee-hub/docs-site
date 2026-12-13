@@ -68,6 +68,8 @@ By default psql keeps executing after a statement error and its final exit code 
 
 Pass -v ON_ERROR_STOP=1 (or run with the ON_ERROR_STOP variable set). Verified against a bad ORDER BY clause: default mode exited 0 with empty output, ON_ERROR_STOP exited 3 and surfaced the error.
 
+Two more "errors you cannot see" traps on this blog: [node-postgres check script fails? 42P08, FOR UPDATE, exit](/blog/node-pg-script-three-pitfalls) — process.exit() in finally truncates output and the exit code lies the same way — and [ssh remote psql syntax error? Quotes are lost in reassembly](/blog/ssh-remote-psql-quote-loss) for the piping-quotes variant.
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">Independent developer, 24 years in e-commerce, focused on grounding AI in real business scenarios.</p>

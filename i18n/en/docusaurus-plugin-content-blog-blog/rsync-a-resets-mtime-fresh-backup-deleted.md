@@ -127,6 +127,8 @@ In this failure the transfer itself completed every run (strace showed the full 
 
 Directory-name dates (ISO format compares lexicographically) or a `.pull-complete` marker touched after each pull, read back with `stat`. Neither is rewritten by `rsync -a`; the same rule applies to row-count style checks — don't rely on fields the transfer tool overwrites.
 
+Another rsync "the check always passes" case: [rsync dry run shows no deleting lines? You forgot -v](/blog/rsync-dry-run-delete-verbose) — a dry-run check is meaningless without visible output.
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">Independent developer, 24 years in e-commerce, focused on grounding AI in real business scenarios.</p>

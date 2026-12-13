@@ -118,6 +118,8 @@ Because success: resolve passes the entire callback result object (`{ data, errM
 
 Resolve the whole result, then pick the documented property per API — .data for readFile, .tempFilePath for compressImage; there is no universal shape. Add a guard that throws on missing or non-string values so bad data dies at the source instead of surfacing as a generic gateway 400.
 
+On the WXML side there is a sibling "the error text lies" compile trap: [Miniprogram blank page: wx:else with wx:for breaks the build](/blog/wxml-wxelse-wxfor-same-node) — symptom and root cause, equally misplaced.
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">Independent developer, 24 years in e-commerce, focused on grounding AI in real business scenarios.</p>

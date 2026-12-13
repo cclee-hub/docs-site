@@ -127,6 +127,8 @@ find `-mtime +7` 判的是 mtime——内容最后一次被修改的时间。`rs
 
 目录名日期或完成标记文件的 mtime：拉取完成后 `touch` 一个 `.pull-complete`，保留期与「卡没卡住」的判断都读这个标记。两者都不会被 `rsync -a` 重置；与备份类似的行数核对类判据同理，不依赖会被传输改写的字段。
 
+rsync 的另一处「校验恒通过」：[rsync 删除预演恒通过？dry-run 不加 -v 没有 deleting 行](/blog/rsync-dry-run-delete-verbose)——预演校验看得见输出才有意义。
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">独立开发者，24年电商行业实战经验，专注将AI能力落地于真实商业场景。</p>

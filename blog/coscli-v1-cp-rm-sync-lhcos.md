@@ -93,6 +93,8 @@ v1（如 1.0.9）没有 upload 这个动词，用 cp 替代：`coscli cp -r 本�
 
 这是目录可见性怪癖，不是桶丢了：GET Service（列全部桶）对 LHCOS 桶返回 0 个，直接 HEAD 具体桶名才是存在性判据。文件的读写删 API 一切正常，只有建桶删桶要去控制台。
 
+同一批桶的签名侧还有一坑：[COS 预签名上传恒 403？虚拟主机式 URL 签名路径不含桶名](/blog/cos-presigned-virtual-host-bucket)——桶名归属看 Host，不看路径。
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">独立开发者，24年电商行业实战经验，专注将AI能力落地于真实商业场景。</p>

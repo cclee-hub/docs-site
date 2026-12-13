@@ -93,6 +93,8 @@ Don't trust the bucket list: GET Service returns 0 buckets for the LHCOS namespa
 
 Combine `--init-skip=true` (skips the setup wizard), `-i/-k` for the keys, and `-e cos.<region>.myqcloud.com` for the endpoint. In cron jobs, source credentials from a 0600-permission file instead of inline values, and scope the sub-account to read-write on the target bucket only.
 
+The signing side of the same buckets hides another trap: [COS presigned upload keeps 403? Signature path has no bucket](/blog/cos-presigned-virtual-host-bucket) — bucket ownership lives in the Host, not the path.
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">Independent developer, 24 years in e-commerce, focused on grounding AI in real business scenarios.</p>

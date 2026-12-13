@@ -79,6 +79,8 @@ psql 默认把单条语句错误当作可继续的警告处理，不冒泡到进
 
 走文件管道（`cat x.sql | ssh … psql`）并加 `-v ON_ERROR_STOP=1`。实测某对账脚本的单表达式 SELECT 报 `ORDER BY position 2 is not in select list`，stdout 空、退出码 0，下游按「查询无结果」处理直接炸了空集。
 
+同类「报错不可见」的坑还有两处：[PostgreSQL 校验脚本三连挂？42P08、FOR UPDATE、exit 三处修法](/blog/node-pg-script-three-pitfalls)——finally 里 process.exit 截断输出，退出码同样骗人；[ssh 远程执行 psql 报语法错误？本地引号在参数重组时全丢](/blog/ssh-remote-psql-quote-loss)——管道调 psql 的引号陷阱。
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">独立开发者，24年电商行业实战经验，专注将AI能力落地于真实商业场景。</p>

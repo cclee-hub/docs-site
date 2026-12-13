@@ -120,6 +120,8 @@ const readFileBase64 = (filePath) =>
 
 检查你的 Promise 包装器：回调成功结果要取 res.data 再往下传，不能把整个对象 String() 硬转。同时加一道防御——取出的值不是非空字符串就直接抛错，让坏数据死在源头，比到服务端再看通用报错快得多。
 
+WXML 侧还有一类「报错文本骗人」的编译坑：[小程序页面白屏报 route is not defined？wx:else 撞上 wx:for](/blog/wxml-wxelse-wxfor-same-node)——症状与根因同样错位。
+
 <div className="my-8 p-6 rounded-xl border text-center">
   <p className="text-lg font-semibold mb-2">CCLEE</p>
   <p className="text-sm mb-4">独立开发者，24年电商行业实战经验，专注将AI能力落地于真实商业场景。</p>
