@@ -121,6 +121,7 @@ Key distinction:
 - If the entire SQL is dynamically constructed, consider using Drizzle's query builder API instead of raw SQL
 - Database connection config has its own pitfalls — if you're [connecting to the wrong PostgreSQL instance](/blog/2026/05/09/wsl-docker-postgresql-port-conflict), Docker might be silently occupying the port
 - Environment variable loading order is another common trap — [JWT signing silently failing](/blog/2026/05/18/nodejs-env-loaded-undefined-dotenv-import-order) is a classic example of dotenv running after the import chain
+- The schema side hides a silent pitfall at the same layer — [Drizzle CHECK constraints losing their column name](/blog/drizzle-check-constraint-column-name-missing) happens when check() references a snake_case database name and the generated SQL silently drops the column
 
 </InfoBox>
 

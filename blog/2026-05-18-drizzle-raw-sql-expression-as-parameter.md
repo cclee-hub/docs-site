@@ -121,6 +121,7 @@ await db.execute(sql`
 - 如果整条 SQL 都是动态构建的，考虑用 Drizzle 的 query builder API 代替 raw SQL
 - 数据库连接配置也容易踩坑——如果你遇到[连接到了错误的 PostgreSQL 实例](/blog/2026/05/09/wsl-docker-postgresql-port-conflict)，可能是端口被 Docker 静默占用
 - 环境变量加载时序也是常见坑源，[JWT 签名静默失败](/blog/2026/05/18/nodejs-env-loaded-undefined-dotenv-import-order)就是 dotenv 在 import 链之后才执行的典型例子
+- schema 定义侧也有同层的静默坑，[Drizzle CHECK 约束丢列名](/blog/drizzle-check-constraint-column-name-missing)就是 check() 里写了 snake_case 列名、生成 SQL 时列名被丢弃的典型例子
 
 </InfoBox>
 
