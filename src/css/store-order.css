@@ -1,19 +1,23 @@
-/* Store Order 落地页（英文站单页 /store-order）—— 暖焙奶油色调（贴产品店面视觉）
+/* Store Order 落地页（英文站单页 /store-order）—— 站点设计系统（紫罗兰/冷白，与
+   products 页 ProductListRow 同语言：紫渐变 #9333EA→#7E22CE、gray-50 卡片、slate 边框）
    全部选择器挂 .solp 前缀，不污染站点主题；CSP 禁外链字体，走系统字体栈 */
 
 .solp {
-  /* token：取自产品店面（server/public/shop/store.html :root） */
-  --bg: #fbf5ea;
-  --card: #fffdf8;
-  --ink: #3b2a1e;
-  --muted: #6e5646;
-  --brand: #8a4a1c;
-  --brand-ink: #fbf5ea;
-  --line: #9c8574;
-  --line-soft: #d9be97;
+  /* token：对齐 src/css/custom.css 与 Tailwind purple/slate/gray 阶 */
+  --bg: #fafbfc;
+  --card: #f9fafb; /* gray-50，产品行卡片同底 */
+  --surface: #ffffff;
+  --ink: #111827; /* gray-900 */
+  --body: #4b5563; /* gray-600 */
+  --muted: #6b7280; /* gray-500 */
+  --brand: #7e22ce; /* purple-700（链接/强调文字，白底 6.6:1） */
+  --brand-strong: #9333ea; /* purple-600（focus/hover） */
+  --line: #e2e8f0; /* slate-200 */
+  --line-strong: #cbd5e1; /* slate-300 */
 
   background: var(--bg);
-  color: var(--ink);
+  color: var(--body);
+  color-scheme: light;
   font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.7;
@@ -21,7 +25,7 @@
 
 .solp * { box-sizing: border-box; }
 .solp a { color: inherit; text-decoration: none; }
-.solp :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+.solp :focus-visible { outline: 2px solid var(--brand-strong); outline-offset: 3px; border-radius: 6px; }
 .solp .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
 /* ============ 页内导航（copy.md Nav） ============ */
@@ -31,10 +35,10 @@
 }
 .solp .nav-brand {
   display: inline-flex; align-items: center; gap: 10px;
-  font-size: 18px; font-weight: 700; color: var(--brand);
+  font-size: 18px; font-weight: 700; color: var(--ink);
 }
 .solp .nav-brand svg { width: 30px; height: 30px; }
-.solp .nav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14.5px; color: var(--muted); }
+.solp .nav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14.5px; color: var(--body); }
 .solp .nav-links a:hover { color: var(--brand); }
 .solp .nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; }
 @media (max-width: 720px) {
@@ -42,16 +46,19 @@
   .solp .nav { gap: 12px 16px; }
 }
 
-/* 按钮 */
+/* 按钮：8px 圆角（站点 rounded-lg）；主按钮同 ProductListRow 图标芯片的紫渐变 */
 .solp .btn {
-  display: inline-block; font-size: 15px; font-weight: 600; border-radius: 999px;
+  display: inline-block; font-size: 15px; font-weight: 600; border-radius: 8px;
   padding: 10px 22px; border: 1px solid transparent;
-  transition: filter 0.15s ease, border-color 0.15s ease;
+  transition: filter 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.solp .btn-primary { background: var(--brand); color: var(--brand-ink); }
+.solp .btn-primary {
+  background: linear-gradient(135deg, #9333ea, #7e22ce);
+  color: #ffffff;
+}
 .solp .btn-primary:hover { filter: brightness(1.08); }
-.solp .btn-ghost { border-color: var(--line); color: var(--ink); font-weight: 500; }
-.solp .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+.solp .btn-ghost { border-color: var(--line-strong); color: var(--ink); font-weight: 500; background: var(--surface); }
+.solp .btn-ghost:hover { border-color: var(--brand-strong); color: var(--brand); }
 .solp .btn-sm { font-size: 13.5px; padding: 7px 16px; }
 
 /* ============ Hero ============ */
@@ -64,24 +71,29 @@
   .solp .hero { padding: 44px 0 40px; }
   .solp .hero-grid { grid-template-columns: 1fr; gap: 36px; }
 }
+/* H1 同 products 页 hero 的紫渐变字（from-purple-600 to-purple-800） */
 .solp h1 {
-  font-size: clamp(32px, 5vw, 50px); font-weight: 800; line-height: 1.18;
-  margin: 0 0 18px; max-width: 20ch; letter-spacing: -0.01em;
+  font-size: clamp(32px, 5vw, 50px); font-weight: 800; line-height: 1.16;
+  margin: 0 0 18px; max-width: 20ch; letter-spacing: -0.015em;
+  background-image: linear-gradient(90deg, #9333ea, #6b21a8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.solp .sub { font-size: 17.5px; color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
+.solp .sub { font-size: 17.5px; color: var(--body); max-width: 52ch; margin: 0 0 28px; }
 .solp .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .solp .hero-shot { justify-self: center; }
+/* 产品截图保留暖色店面视觉：冷调页面上自然成为焦点（页面是橱窗、截图是产品） */
 .solp .phone {
-  width: 300px; max-width: 100%; border: 1px solid var(--line-soft); border-radius: 28px;
-  background: var(--card); padding: 10px; box-shadow: 0 18px 44px rgba(59, 42, 30, 0.14);
-  transform: rotate(1.6deg);
+  width: 300px; max-width: 100%; border: 1px solid var(--line); border-radius: 24px;
+  background: var(--surface); padding: 10px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  transform: rotate(0.8deg);
 }
-.solp .phone img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.solp .phone img { display: block; width: 100%; height: auto; border-radius: 16px; }
 @media (max-width: 400px) { .solp .phone { transform: none; } }
 
 /* ============ Trust strip ============ */
 .solp .trust {
-  border-top: 1px dashed var(--line-soft); border-bottom: 1px dashed var(--line-soft);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   padding: 18px 0; display: flex; flex-wrap: wrap; gap: 10px 36px;
   font-size: 14.5px; font-weight: 600; color: var(--brand);
 }
@@ -90,61 +102,64 @@
 /* ============ 通用节 ============ */
 .solp section { padding: 56px 0 8px; }
 .solp section:target, .solp [id] { scroll-margin-top: 84px; }
-.solp h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; margin: 0 0 8px; }
-.solp .sec-sub { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+.solp h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; margin: 0 0 8px; color: var(--ink); }
+.solp .sec-sub { color: var(--body); margin: 0 0 28px; max-width: 60ch; }
 
 /* How it works：三步 */
 .solp .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 @media (max-width: 860px) { .solp .steps { grid-template-columns: 1fr; } }
 .solp .step {
-  background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   padding: 20px 22px;
 }
-.solp .step b { display: flex; align-items: baseline; gap: 10px; font-size: 16px; }
+.solp .step b { display: flex; align-items: baseline; gap: 10px; font-size: 16px; color: var(--ink); }
 .solp .step i {
   font-style: normal; font-weight: 700; color: var(--brand);
   font-variant-numeric: tabular-nums;
 }
-.solp .step p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+.solp .step p { margin: 8px 0 0; font-size: 14.5px; color: var(--body); }
 
 /* Features：2×2 */
 .solp .feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 @media (max-width: 720px) { .solp .feats { grid-template-columns: 1fr; } }
 .solp .feat {
-  background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   padding: 20px 22px;
 }
-.solp .feat b { font-size: 16px; display: block; }
-.solp .feat span { display: block; margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+.solp .feat b { font-size: 16px; display: block; color: var(--ink); }
+.solp .feat span { display: block; margin-top: 6px; font-size: 14.5px; color: var(--body); }
 
 /* ============ Pricing ============ */
 .solp .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 @media (max-width: 720px) { .solp .plans { grid-template-columns: 1fr; } }
 .solp .plan {
-  background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   padding: 24px 26px; display: flex; flex-direction: column;
 }
-.solp .plan-pro { border-color: var(--brand); border-width: 1.5px; }
+.solp .plan-pro { border-color: #a855f7; border-width: 1.5px; } /* purple-500，同产品行 hover 左边 */
 .solp .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.solp .plan-name { font-size: 17px; font-weight: 700; }
+.solp .plan-name { font-size: 17px; font-weight: 700; color: var(--ink); }
 .solp .plan-price { font-size: 15px; color: var(--brand); font-weight: 600; }
 .solp .plan-badge {
-  font-size: 12px; font-weight: 600; color: var(--brand);
-  background: #f3dfc5; border-radius: 999px; padding: 3px 12px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; color: #6d28d9;
+  background: #f5f3ff; border-radius: 999px; padding: 3px 12px; white-space: nowrap;
 }
 .solp .plan ul { list-style: none; margin: 16px 0 22px; padding: 0; flex: 1; }
-.solp .plan li { padding: 7px 0 7px 26px; position: relative; font-size: 14.5px; }
+.solp .plan li { padding: 7px 0 7px 26px; position: relative; font-size: 14.5px; color: var(--body); }
 .solp .plan li::before {
-  content: '✓'; position: absolute; left: 2px; color: var(--brand); font-weight: 700;
+  content: '✓'; position: absolute; left: 2px; color: var(--brand-strong); font-weight: 700;
 }
 .solp .plan .btn { text-align: center; }
 .solp .beta-note { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); max-width: 72ch; }
 
 /* ============ FAQ ============ */
 .solp .faq { display: grid; gap: 14px; max-width: 780px; }
-.solp .qa { background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 20px; }
-.solp .qa b { font-size: 15.5px; display: block; }
-.solp .qa p { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+.solp .qa {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 20px;
+}
+.solp .qa b { font-size: 15.5px; display: block; color: var(--ink); }
+.solp .qa p { margin: 6px 0 0; font-size: 14.5px; color: var(--body); }
 
 /* ============ Bottom CTA + 页脚 ============ */
 .solp .final {
@@ -152,7 +167,7 @@
 }
 .solp .final h2 { margin-bottom: 18px; }
 .solp .footer {
-  border-top: 1px dashed var(--line-soft); padding: 22px 0 34px;
+  border-top: 1px solid var(--line); padding: 22px 0 34px;
   display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center;
   font-size: 13.5px; color: var(--muted);
 }

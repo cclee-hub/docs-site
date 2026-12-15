@@ -15,22 +15,28 @@ const SIGNUP = `${APP}/signup`;
 // 无对应路由，现网落到需令牌的 API 回 401，实测 2026-12-16，故以 /login 为准）
 const LOGIN = `${APP}/login`;
 
-// 面包图标（产品店面同源 icon.svg 内嵌，CSP 禁外链）
+// 面包图标（产品店面同源 icon.svg 的面包图形，容器改为站点 ProductListRow 同款
+// 紫渐变圆角芯片 + 白色线条；渐变 id 带 solp 前缀防与站点内联 SVG 撞 id）
 function BreadIcon(): React.ReactElement {
   return (
     <svg viewBox="0 0 64 64" role="img" aria-label="Store Order logo">
-      <rect x="2" y="2" width="60" height="60" rx="14" fill="#F3DFC5" />
-      <circle cx="32" cy="32" r="24" fill="#FBF5EA" />
+      <defs>
+        <linearGradient id="solpBrandGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#9333EA" />
+          <stop offset="1" stopColor="#7E22CE" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#solpBrandGrad)" />
       <path
         d="M17 34c0-8 5-13 15-13s15 5 15 13v3c0 2-2 3-4 3H21c-2 0-4-1-4-3z"
         fill="none"
-        stroke="#8A4A1C"
+        stroke="#FFFFFF"
         strokeWidth="3"
         strokeLinecap="round"
       />
-      <line x1="24" y1="26" x2="22" y2="31" stroke="#8A4A1C" strokeWidth="3" strokeLinecap="round" />
-      <line x1="33" y1="25" x2="31" y2="30" stroke="#8A4A1C" strokeWidth="3" strokeLinecap="round" />
-      <line x1="41" y1="26" x2="39" y2="31" stroke="#8A4A1C" strokeWidth="3" strokeLinecap="round" />
+      <line x1="24" y1="26" x2="22" y2="31" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+      <line x1="33" y1="25" x2="31" y2="30" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+      <line x1="41" y1="26" x2="39" y2="31" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
