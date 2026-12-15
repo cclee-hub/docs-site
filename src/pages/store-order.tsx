@@ -113,7 +113,9 @@ export default function StoreOrderPage(): React.ReactElement {
           </nav>
 
           {/* ===== ① Hero ===== */}
-          <header className="hero">
+          {/* lp-hero/lp-footer：避撞 Infima 全局 .hero/.footer 组件类
+              （深色模式下其背景被 --ifm-hero/footer-*-color 接管成炭黑） */}
+          <header className="lp-hero">
             <div className="hero-grid">
               <div>
                 <h1>Your own online ordering page. Zero commission.</h1>
@@ -244,7 +246,7 @@ export default function StoreOrderPage(): React.ReactElement {
           </section>
 
           {/* ===== Footer ===== */}
-          <footer className="footer">
+          <footer className="lp-footer">
             <a href={`${APP}/terms`}>Terms</a>
             <a href={`${APP}/privacy`}>Privacy</a>
             <a href={`${APP}/refund`}>Refund</a>

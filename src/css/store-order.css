@@ -62,13 +62,14 @@
 .solp .btn-sm { font-size: 13.5px; padding: 7px 16px; }
 
 /* ============ Hero ============ */
-.solp .hero { padding: 64px 0 56px; }
+/* lp-hero：避撞 Infima 全局 .hero（深色模式下背景被主题变量接管） */
+.solp .lp-hero { padding: 64px 0 56px; }
 .solp .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 48px; align-items: center;
 }
 @media (max-width: 860px) {
-  .solp .hero { padding: 44px 0 40px; }
+  .solp .lp-hero { padding: 44px 0 40px; }
   .solp .hero-grid { grid-template-columns: 1fr; gap: 36px; }
 }
 /* H1 同 products 页 hero 的紫渐变字（from-purple-600 to-purple-800） */
@@ -166,11 +167,11 @@
   text-align: center; padding: 64px 0 56px;
 }
 .solp .final h2 { margin-bottom: 18px; }
-.solp .footer {
+.solp .lp-footer {
   border-top: 1px solid var(--line); padding: 22px 0 34px;
   display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center;
   font-size: 13.5px; color: var(--muted);
 }
-.solp .footer a:hover { color: var(--brand); }
-.solp .footer .copy { margin-left: auto; }
-@media (max-width: 720px) { .solp .footer .copy { margin-left: 0; } }
+.solp .lp-footer a:hover { color: var(--brand); }
+.solp .lp-footer .copy { margin-left: auto; }
+@media (max-width: 720px) { .solp .lp-footer .copy { margin-left: 0; } }
