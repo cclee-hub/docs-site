@@ -3,7 +3,7 @@
 import { useColorMode } from '@docusaurus/theme-common'
 import { useEffect, useState, useRef } from 'react'
 import { Sun, Moon } from 'lucide-react'
-import Translate from '@docusaurus/Translate'
+import Translate, {translate} from '@docusaurus/Translate'
 
 export default function ThemeSwitch() {
   const { colorMode, setColorMode } = useColorMode()
@@ -68,7 +68,11 @@ export default function ThemeSwitch() {
           }
           ${isOpen ? 'ring-2 ring-offset-2' : ''}
         `}
-        aria-label={isDark ? 'Switch to light mode' : '切换到亮色模式'}
+        aria-label={
+          isDark
+            ? translate({id: 'theme.aria.switchToLight', message: '切换到亮色模式'})
+            : translate({id: 'theme.aria.switchToDark', message: '切换到暗色模式'})
+        }
         aria-expanded={isOpen}
       >
         {/* 图标 */}

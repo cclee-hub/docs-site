@@ -513,6 +513,12 @@
   "theme.dark": {
     "message": "Dark"
   },
+  "theme.aria.switchToLight": {
+    "message": "Switch to light mode"
+  },
+  "theme.aria.switchToDark": {
+    "message": "Switch to dark mode"
+  },
   "locale.title": {
     "message": "Language"
   },
