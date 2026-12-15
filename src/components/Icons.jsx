@@ -1,4 +1,4 @@
-import { Puzzle, Brain, Rocket, Search, Check, Zap, Shield, Lightbulb, TrendingUp, User, Download, FileText, MessageCircle, Clock, ArrowRight, ArrowLeft, MessageSquare, Github, Mail, Image, Video, X, Globe, Building, Eye, Key, Layout, Wrench, Truck, BookOpen, Layers } from 'lucide-react'
+import { Puzzle, Brain, Rocket, Search, Check, Zap, Shield, Lightbulb, TrendingUp, User, Download, FileText, MessageCircle, Clock, ArrowRight, ArrowLeft, MessageSquare, Github, Mail, Image, Video, X, Globe, Building, Eye, Key, Layout, Wrench, Truck, BookOpen, Layers, Store } from 'lucide-react'
 
 export const RocketIcon = ({ size = 24, className = '' }) => <Rocket size={size} className={className} />
 
@@ -80,3 +80,5 @@ export const BookOpenIcon = ({ size = 24, className = '' }) => <BookOpen size={s
 
 export const LayersIcon = ({ size = 24, className = '' }) => <Layers size={size} className={className} strokeWidth={1.5} />
 
+
+export const StoreIcon = ({ size = 24, className = '' }) => <Store size={size} className={className} strokeWidth={1.5} />

@@ -1291,6 +1291,22 @@
   "homepage.products.personal.title": {
     "message": "Personal Apps"
   },
+  "homepage.products.storefront.title": {
+    "message": "Online Storefront",
+    "description": "Online storefront section title"
+  },
+  "homepage.products.storeOrder.title": {
+    "message": "Store Order",
+    "description": "Store Order product title"
+  },
+  "homepage.products.storeOrder.description": {
+    "message": "Your own online ordering page. Zero commission. Pickup, delivery and pre-orders from your own link, with payments going straight to your Stripe account.",
+    "description": "Store Order product description"
+  },
+  "homepage.products.storeOrder.cta": {
+    "message": "Learn More",
+    "description": "Store Order CTA text"
+  },
   "homepage.products.life.title": {
     "message": "Life — AI Money & Mood Journal"
   },

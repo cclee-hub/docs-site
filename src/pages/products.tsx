@@ -4,7 +4,8 @@ import Head from '@docusaurus/Head';
 import Translate from '@docusaurus/Translate';
 import { translate } from '@docusaurus/Translate';
 import { useLocation } from '@docusaurus/router';
-import { PluginIcon, AIIcon, ZapIcon, TrendIcon, ShieldIcon, LightbulbIcon, MessageCircleIcon, RocketIcon, LayoutIcon, ToolIcon, BuildingIcon, TruckIcon, BookOpenIcon, GlobeIcon, LayersIcon, ImageIcon, ClockIcon } from '@site/src/components/Icons';
+import { PluginIcon, AIIcon, ZapIcon, TrendIcon, ShieldIcon, LightbulbIcon, MessageCircleIcon, RocketIcon, LayoutIcon, ToolIcon, BuildingIcon, TruckIcon, BookOpenIcon, GlobeIcon, LayersIcon, ImageIcon, ClockIcon, StoreIcon } from '@site/src/components/Icons';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { HeroBackground } from '@site/src/components/HeroSection';
 import ProductListRow from '@site/src/components/ProductListRow';
 
@@ -14,7 +15,9 @@ const siteUrl =
     ? 'https://ccleeai.com'
     : 'https://aidevhub.ai';
 
-// 产品分组数据（唯一来源）：页面渲染与 Product JSON-LD 均由此生成，新增产品只需在此加一行
+// 产品分组数据（唯一来源）：页面渲染与 Product JSON-LD 均由此生成，新增产品只需在此加一行。
+// enOnly: true = 仅英文站（aidevhub.ai）展示（Store Order 为国际站产品，ccleeai.com 只用于国内）；
+// 过滤走 currentLocale（与 flowtrack.tsx 同款，hydration 安全），en 构建与 zh 构建渲染/JSON-LD 各自一致
 const PRODUCT_SECTIONS = [
   {
     titleId: 'homepage.products.wordpress.title',
@@ -131,6 +134,23 @@ const PRODUCT_SECTIONS = [
     ],
   },
   {
+    titleId: 'homepage.products.storefront.title',
+    title: '在线店面',
+    enOnly: true,
+    products: [
+      {
+        icon: <StoreIcon size={24} className="text-white" />,
+        name: 'Store Order',
+        nameId: 'homepage.products.storeOrder.title',
+        description: '自有在线点单页，零平台佣金。自提、配送与预订走你自己的链接，货款直达商家自己的 Stripe 账户。',
+        descriptionId: 'homepage.products.storeOrder.description',
+        cta: '了解更多',
+        ctaId: 'homepage.products.storeOrder.cta',
+        ctaLink: '/store-order',
+      },
+    ],
+  },
+  {
     titleId: 'homepage.products.manufacturing.title',
     title: '生产制造',
     products: [
@@ -209,6 +229,11 @@ const PRODUCT_SECTIONS = [
 export default function Products(): React.ReactElement {
   const title = translate({ id: 'homepage.title', message: 'CCLHUB - AI驱动的电商运营工具平台' });
   const description = translate({ id: 'homepage.description', message: 'CCLHUB 电商运营工具平台 - AI驱动的AI运营与电商工具箱' });
+  const {
+    i18n: {currentLocale},
+  } = useDocusaurusContext();
+  // enOnly 分组仅英文站渲染；过滤后列表同时供渲染与 Product JSON-LD（保持单一来源）
+  const sections = PRODUCT_SECTIONS.filter((section) => !section.enOnly || currentLocale === 'en');
 
   // 当前 locale 前缀（与 tool.tsx 同款 useLocation 方案）：/en、/zh 带前缀，默认语言在根
   const { pathname } = useLocation();
@@ -218,7 +243,7 @@ export default function Products(): React.ReactElement {
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: PRODUCT_SECTIONS.flatMap((section) => section.products).map((product, i) => ({
+    itemListElement: sections.flatMap((section) => section.products).map((product, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       item: {
@@ -264,7 +289,7 @@ export default function Products(): React.ReactElement {
 
         <div className="max-w-[1200px] mx-auto px-5 py-20">
 
-          {PRODUCT_SECTIONS.map((section) => (
+          {sections.map((section) => (
             <React.Fragment key={section.titleId}>
               <div className="mb-8">
                 <h2 className="text-2xl sm:text-3xl font-bold mb-2 text-gray-900 dark:text-white">
