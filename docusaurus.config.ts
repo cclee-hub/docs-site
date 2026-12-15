@@ -105,7 +105,6 @@ const config: Config = {
   plugins: [
     './plugins/plugin-json-ld',
     // 英文站专属页面剔除：SITE=zh 构建后从产物与 sitemap 移除（如 /store-order）
-    './plugins/plugin-en-only-pages.js',
     // 技术博客
     [
       '@docusaurus/plugin-content-blog',
@@ -156,24 +155,12 @@ const config: Config = {
           createSitemapItems: async (params) => {
             const { defaultCreateSitemapItems, ...rest } = params;
             const items = await defaultCreateSitemapItems(rest);
-            // 英文站专属页（与 plugins/plugin-en-only-pages.js 同表）：中文站构建不进 sitemap
-            // （item.url 为完整 URL，先剥域名再按路径精确比对）
-            const enOnlyPages = ['/store-order'];
-            return items.filter((item) => {
-              const url = item.url;
-              const urlPath = url.replace(/^https?:\/\/[^/]+/, '');
-              if (
-                process.env.SITE === 'zh' &&
-                enOnlyPages.some((p) => urlPath === p || urlPath === `${p}/`)
-              ) {
-                return false;
-              }
-              return (
-                !/\/blog\/page\/\d+/.test(url) &&
-                !url.includes('/blog/tags/') &&
-                !url.includes('/cases/cases-tags/')
-              );
-            });
+            return items.filter(
+              (item) =>
+                !/\/blog\/page\/\d+/.test(item.url) &&
+                !item.url.includes('/blog/tags/') &&
+                !item.url.includes('/cases/cases-tags/')
+            );
           },
         },
       } satisfies Preset.Options,

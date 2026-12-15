@@ -18,7 +18,9 @@
   background: var(--bg);
   color: var(--body);
   color-scheme: light;
-  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  /* 中文版页面（zh locale）PingFang/雅黑接管；英文字体在后不影响拉丁字形 */
+  font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Segoe UI', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -92,6 +94,29 @@
 .solp .phone img { display: block; width: 100%; height: auto; border-radius: 16px; }
 @media (max-width: 400px) { .solp .phone { transform: none; } }
 
+/* 中文版 hero 右栏：点单流程卡（代替英文版手机截图——小程序实机截图未采集，
+   不造产品假图；文字化流程即产品叙事） */
+.solp .flow-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 26px 28px; justify-self: center; width: 100%; max-width: 420px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+.solp .flow-card > b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+.solp .flow-item {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 8px 0; font-size: 14.5px; color: var(--body);
+}
+.solp .flow-item i {
+  flex: none; width: 22px; height: 22px; line-height: 22px; text-align: center;
+  border-radius: 999px; font-style: normal; font-size: 12.5px; font-weight: 700;
+  color: var(--brand); background: rgba(147, 51, 234, 0.1);
+  font-variant-numeric: tabular-nums; position: relative; top: 2px;
+}
+.solp .flow-note {
+  margin: 12px 0 0; padding-top: 14px; border-top: 1px dashed var(--line);
+  font-size: 13px; color: var(--muted);
+}
+
 /* ============ Trust strip ============ */
 .solp .trust {
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -151,6 +176,8 @@
   content: '✓'; position: absolute; left: 2px; color: var(--brand-strong); font-weight: 700;
 }
 .solp .plan .btn { text-align: center; }
+/* 中文版：年费价目独立于 plan-head 下（名称+徽章同行） */
+.solp .plan p.plan-price { margin: 6px 0 0; }
 .solp .beta-note { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); max-width: 72ch; }
 
 /* ============ FAQ ============ */
@@ -206,4 +233,12 @@
 /* 手机 mockup：深底加浓投影 */
 [data-theme='dark'] .solp .phone {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* 流程卡（中文版 hero）：深底投影加深；步骤号芯片底紫 0.18 */
+[data-theme='dark'] .solp .flow-card {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+[data-theme='dark'] .solp .flow-item i {
+  background: rgba(168, 85, 247, 0.18);
 }

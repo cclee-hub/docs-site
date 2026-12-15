@@ -1,13 +1,21 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import {PageMetadata} from '@docusaurus/theme-common';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import '../css/store-order.css';
 
-// Store Order 产品介绍页（英文站专属单页 /store-order，中文站构建不生成：
-// plugins/plugin-en-only-pages.js 在 SITE=zh 构建后剔除产物与 sitemap 条目）。
-// 结构与文案严格按 .loop/20261216-docs-site-store-order-page/copy.md（⑤ Templates 条件节
-// 已删：国际版网页店面未应用两套模板——theme green/warm 仅 CN 小程序消费，
-// 国际版店面视觉固定暖焙手绘令牌，见 store-order 仓 server/public/shop/shop.js 头注释）。
+// Store Order 产品介绍页 /store-order：双语言同路由（en 英文网页店面版 / zh 中文微信小程序版）。
+// EN 结构与文案按 .loop/20261216-docs-site-store-order-page/copy.md（⑤ Templates 条件节已删：
+// 国际版网页店面未应用两套模板——theme green/warm 仅 CN 小程序消费，见 store-order 仓
+// server/public/shop/shop.js 头注释）。
+// ZH 文案全部以 store-order 仓只读调研为准（2026-12-16）：
+// - 架构/定价：docs/decisions/store-saas-decisions.md（商家自有小程序、货款进自有商户号、
+//   标准版 ¥1,280 / 专业版 ¥2,980、测试期免费、微信认证费 300/年商家自付、页面注明要求）
+// - 开店流程/角色：docs/merchant-guide/index.md（开店链接、店主邀请码、店员邀请小程序码）
+// - 微信支付：docs/merchant-guide/wxpay-setup.md（JSAPI、1–3 个工作日审核）
+// - 通知：server/src/regions/cn/notify.ts（订阅消息：接单通知/订单状态通知/订单取消通知）
+// - 已实现边界：server/src/routes/（orders/reports/staff/wxpay-* 等）；券/积分/储值卡/
+//   会员/推广员/云打印为定价档位规划未上线，页面以 * 标注
 
 const APP = 'https://store-order.aidevhub.ai';
 const SIGNUP = `${APP}/signup`;
@@ -41,20 +49,102 @@ function BreadIcon(): React.ReactElement {
   );
 }
 
-const STEPS: ReadonlyArray<readonly [string, string]> = [
+/* ===== 共享区块（两语言结构相同，文案不同） ===== */
+
+function TrustStrip({items}: {items: ReadonlyArray<string>}): React.ReactElement {
+  return (
+    <div className="trust">
+      {items.map((t) => (
+        <span key={t}>{t}</span>
+      ))}
+    </div>
+  );
+}
+
+function StepsSection({
+  steps,
+  heading,
+}: {
+  steps: ReadonlyArray<readonly [string, string]>;
+  heading: string;
+}): React.ReactElement {
+  return (
+    <section id="how">
+      <h2>{heading}</h2>
+      <div className="steps">
+        {steps.map(([t, d], i) => (
+          <div className="step" key={t}>
+            <b>
+              <i>{i + 1}.</i> {t}
+            </b>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FeatsSection({
+  feats,
+  heading,
+}: {
+  feats: ReadonlyArray<readonly [string, string]>;
+  heading: string;
+}): React.ReactElement {
+  return (
+    <section id="features">
+      <h2>{heading}</h2>
+      <div className="feats">
+        {feats.map(([t, d]) => (
+          <div className="feat" key={t}>
+            <b>{t}</b>
+            <span>{d}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FaqSection({
+  faqs,
+  heading,
+}: {
+  faqs: ReadonlyArray<readonly [string, string]>;
+  heading: string;
+}): React.ReactElement {
+  return (
+    <section id="faq">
+      <h2>{heading}</h2>
+      <div className="faq">
+        {faqs.map(([q, a]) => (
+          <div className="qa" key={q}>
+            <b>{q}</b>
+            <p>{a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ===== 英文版（网页店面，aidevhub.ai） ===== */
+
+const EN_STEPS: ReadonlyArray<readonly [string, string]> = [
   ['Create your store', 'add your products and set pickup or delivery.'],
   ['Share your link', 'on Instagram, Google, or a QR code at the counter.'],
   ['Get orders', 'sound, push and email alerts for every new order.'],
 ];
 
-const FEATURES: ReadonlyArray<readonly [string, string]> = [
+const EN_FEATURES: ReadonlyArray<readonly [string, string]> = [
   ['Pickup, delivery & pre-orders', 'let customers order ahead for a time that works.'],
   ['Guest checkout', 'customers just enter their email, no sign-up.'],
   ['Never miss an order', 'instant sound, push and email notifications.'],
   ['Your money, your account', 'payments settle in your own Stripe account.'],
 ];
 
-const FAQS: ReadonlyArray<readonly [string, string]> = [
+const EN_FAQS: ReadonlyArray<readonly [string, string]> = [
   ['Are there any fees?', 'No platform fees or commission. Stripe’s standard processing fees apply.'],
   ['Do my customers need an account?', 'No. They just enter an email to place an order.'],
   ['Where is Store Order available?', 'Wherever Stripe is supported.'],
@@ -65,195 +155,384 @@ const FAQS: ReadonlyArray<readonly [string, string]> = [
   ['Do you offer support?', 'Store Order is self-serve. Setup takes minutes.'],
 ];
 
-export default function StoreOrderPage(): React.ReactElement {
-  const title = 'Store Order — Your own online ordering page. Zero commission.';
-  const description =
-    'Take pickup, delivery and pre-orders from your own link. Payments go straight to your Stripe account.';
+function EnContent(): React.ReactElement {
+  return (
+    <>
+      {/* ===== Nav ===== */}
+      <nav className="nav" aria-label="Store Order">
+        <span className="nav-brand">
+          <BreadIcon />
+          Store Order
+        </span>
+        <div className="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div className="nav-cta">
+          <a className="btn btn-ghost btn-sm" href={LOGIN}>
+            Log in
+          </a>
+          <a className="btn btn-primary btn-sm" href={SIGNUP}>
+            Start free
+          </a>
+        </div>
+      </nav>
 
-  const appJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Store Order',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    url: 'https://aidevhub.ai/store-order/',
-    description,
-    image: 'https://aidevhub.ai/img/store-order/og.png',
-    offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
-  };
+      {/* ===== ① Hero ===== */}
+      {/* lp-hero/lp-footer：避撞 Infima 全局 .hero/.footer 组件类
+          （深色模式下其背景被 --ifm-hero/footer-*-color 接管成炭黑） */}
+      <header className="lp-hero">
+        <div className="hero-grid">
+          <div>
+            <h1>Your own online ordering page. Zero commission.</h1>
+            <p className="sub">
+              Take pickup, delivery and pre-orders from your own link. Payments go straight
+              to your Stripe account.
+            </p>
+            <div className="cta-row">
+              <a className="btn btn-primary" href={SIGNUP}>
+                Start free
+              </a>
+              <a className="btn btn-ghost" href={LOGIN}>
+                Merchant log in
+              </a>
+            </div>
+          </div>
+          <div className="hero-shot">
+            <figure className="phone" style={{margin: 0}}>
+              <img
+                src="/img/store-order/shop-mobile.png"
+                alt="Store Order storefront on a phone: a bakery menu with breads, cakes and drinks and a add-to-order button"
+                width="780"
+                height="1688"
+              />
+            </figure>
+          </div>
+        </div>
+      </header>
+
+      {/* ===== ② Trust strip ===== */}
+      <TrustStrip
+        items={[
+          'No commission — keep every sale',
+          'Paid directly to your Stripe',
+          'Customers order without an account',
+        ]}
+      />
+
+      {/* ===== ③ How it works ===== */}
+      <StepsSection steps={EN_STEPS} heading="How it works" />
+
+      {/* ===== ④ Features ===== */}
+      <FeatsSection feats={EN_FEATURES} heading="Features" />
+
+      {/* ===== ⑥ Pricing ===== */}
+      <section id="pricing">
+        <h2>Pricing</h2>
+        <div className="plans">
+          <div className="plan">
+            <div className="plan-head">
+              <span className="plan-name">Free</span>
+              <span className="plan-price">$0 forever</span>
+            </div>
+            <ul>
+              <li>Full online store</li>
+              <li>Own Stripe payments</li>
+              <li>Pickup, delivery &amp; pre-orders</li>
+              <li>Sound, push &amp; email order alerts</li>
+              <li>Self-serve</li>
+            </ul>
+            <a className="btn btn-ghost" href={SIGNUP}>
+              Start free
+            </a>
+          </div>
+          <div className="plan plan-pro">
+            <div className="plan-head">
+              <span className="plan-name">Pro</span>
+              <span className="plan-badge">Free during Beta</span>
+            </div>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Remove “Powered by”</li>
+              <li>Custom domain</li>
+              <li>Multiple locations</li>
+            </ul>
+            <a className="btn btn-primary" href={SIGNUP}>
+              Join the Beta
+            </a>
+          </div>
+        </div>
+        <p className="beta-note">
+          Beta: the first 20 stores get all Pro features free through Dec 31, 2027. We’ll
+          notify you 30 days before Beta ends.
+        </p>
+      </section>
+
+      {/* ===== ⑦ FAQ ===== */}
+      <FaqSection faqs={EN_FAQS} heading="FAQ" />
+
+      {/* ===== ⑧ Bottom CTA ===== */}
+      <section className="final">
+        <h2>Open your store today.</h2>
+        <div className="cta-row" style={{justifyContent: 'center'}}>
+          <a className="btn btn-primary" href={SIGNUP}>
+            Start free
+          </a>
+        </div>
+      </section>
+
+      {/* ===== Footer ===== */}
+      <footer className="lp-footer">
+        <a href={`${APP}/terms`}>Terms</a>
+        <a href={`${APP}/privacy`}>Privacy</a>
+        <a href={`${APP}/refund`}>Refund</a>
+        <a href={LOGIN}>Merchant log in</a>
+        <span className="copy">© aidevhub.ai</span>
+      </footer>
+    </>
+  );
+}
+
+/* ===== 中文版（微信小程序，ccleeai.com） ===== */
+
+const ZH_STEPS: ReadonlyArray<readonly [string, string]> = [
+  ['登记门店', '平台发来开店链接，微信打开，照图文步骤填写门店与小程序信息。'],
+  ['开通微信支付', '三步指引：查开通状态、商户平台设置、填支付配置表单。'],
+  ['领店主身份，开卖', '开店页当场给出店主邀请码，小程序里一键领取；建好商品即可营业。'],
+];
+
+const ZH_FEATURES: ReadonlyArray<readonly [string, string]> = [
+  ['微信小程序点单', '顾客在微信里扫码即进你的小程序，无需下载 App。'],
+  ['自提 · 配送 · 预订', '自提时段、配送费与配送范围，随店设置。'],
+  ['新订单即时提醒', '微信订阅消息推送接单与订单状态通知。'],
+  ['接单 · 拒单', '店主拒单，订单自动全额退款给顾客。'],
+  ['商品与库存管理', '建分类商品、改价格、上下架、标售罄（店员也可以）。'],
+  ['店主与店员分工', '店主邀请店员一键进店；营收报表随时看。'],
+];
+
+const ZH_FAQS: ReadonlyArray<readonly [string, string]> = [
+  ['货款怎么结算？', '顾客支付直达你自己的微信支付商户号，平台不经手货款、零抽成。'],
+  [
+    '开店需要准备什么？',
+    '个体工商户执照与法人身份证（开通微信支付用，审核约 1–3 个工作日）；微信认证费 300 元/年由商家自付（微信官方收取）。',
+  ],
+  ['顾客要装什么吗？', '不用。顾客在微信里打开你的小程序即可点单、支付。'],
+  ['订单不想要了怎么办？', '店主可以拒单，系统自动全额退款给顾客。'],
+  [
+    '谁来帮我开店？',
+    '平台发开店链接与支付配置表单，全程图文指引；隐私保护指引可由平台代配置，开发者直接服务。',
+  ],
+];
+
+// 档位功能表（docs/decisions/store-saas-decisions.md「定价（国内）」）；
+// 带 * 为规划中未上线，页面注明「陆续上线」
+const ZH_PLAN_STANDARD: ReadonlyArray<string> = [
+  '微信小程序点单',
+  '自提、配送、预订',
+  '新订单提醒',
+  '云打印小票*',
+  '优惠券 · 积分*',
+  '邀请有礼*',
+  '满减 · 限时折扣*',
+];
+
+const ZH_PLAN_PRO: ReadonlyArray<string> = [
+  '标准版全部功能',
+  '多门店管理与营收报表',
+  '储值卡*',
+  '会员等级与生日礼*',
+  '推广员计划*',
+];
+
+function ZhContent(): React.ReactElement {
+  const CONTACT = '/about';
+  return (
+    <>
+      {/* ===== Nav ===== */}
+      <nav className="nav" aria-label="Store Order 点单">
+        <span className="nav-brand">
+          <BreadIcon />
+          Store Order 点单
+        </span>
+        <div className="nav-links">
+          <a href="#features">功能</a>
+          <a href="#pricing">定价</a>
+          <a href="#faq">常见问题</a>
+        </div>
+        <div className="nav-cta">
+          <a className="btn btn-primary btn-sm" href={CONTACT}>
+            联系我们开店
+          </a>
+        </div>
+      </nav>
+
+      {/* ===== ① Hero ===== */}
+      <header className="lp-hero">
+        <div className="hero-grid">
+          <div>
+            <h1>你自己的微信小程序点单</h1>
+            <p className="sub">
+              顾客在微信里下单：自提、配送、预订。货款直达你自己的微信支付商户号，平台零抽成。
+            </p>
+            <div className="cta-row">
+              <a className="btn btn-primary" href={CONTACT}>
+                联系我们开店
+              </a>
+              <a className="btn btn-ghost" href="#pricing">
+                查看定价
+              </a>
+            </div>
+          </div>
+          <aside className="flow-card">
+            <b>点单这样流转</b>
+            <div className="flow-item">
+              <i>1</i>顾客扫码进你的小程序
+            </div>
+            <div className="flow-item">
+              <i>2</i>选商品、下单
+            </div>
+            <div className="flow-item">
+              <i>3</i>微信支付，货款直达你的商户号
+            </div>
+            <div className="flow-item">
+              <i>4</i>你在小程序接单（拒单自动全额退款）
+            </div>
+            <div className="flow-item">
+              <i>5</i>自提取货 / 配送 / 到店核销预订
+            </div>
+            <p className="flow-note">
+              顾客端与管理端是同一个小程序：你按店主角色进管理页，店员只看自己绑定的门店。
+            </p>
+          </aside>
+        </div>
+      </header>
+
+      {/* ===== ② Trust strip ===== */}
+      <TrustStrip
+        items={['货款直达自有商户号', '平台零抽成', '微信里即点即用，无需下载', '拒单自动全额退款']}
+      />
+
+      {/* ===== ③ How it works ===== */}
+      <StepsSection steps={ZH_STEPS} heading="怎么开店" />
+
+      {/* ===== ④ Features ===== */}
+      <FeatsSection feats={ZH_FEATURES} heading="核心功能" />
+
+      {/* ===== ⑥ Pricing ===== */}
+      <section id="pricing">
+        <h2>定价</h2>
+        <div className="plans">
+          <div className="plan">
+            <div className="plan-head">
+              <span className="plan-name">标准版</span>
+              <span className="plan-badge">测试期免费</span>
+            </div>
+            <p className="plan-price">¥1,280 / 年 · 1 家门店</p>
+            <ul>
+              {ZH_PLAN_STANDARD.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <a className="btn btn-ghost" href={CONTACT}>
+              联系我们开店
+            </a>
+          </div>
+          <div className="plan plan-pro">
+            <div className="plan-head">
+              <span className="plan-name">专业版</span>
+              <span className="plan-badge">测试期免费</span>
+            </div>
+            <p className="plan-price">¥2,980 / 年 · ≤5 家门店（超出单独报价）</p>
+            <ul>
+              {ZH_PLAN_PRO.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <a className="btn btn-primary" href={CONTACT}>
+              联系我们开店
+            </a>
+          </div>
+        </div>
+        <p className="beta-note">带 * 功能陆续上线中，以开通时确认为准。现处测试期：免费开店体验，正式上线后按年付费。</p>
+        <p className="beta-note">
+          微信认证费 300 元/年由商家自付（微信官方收取）；货款进商家自有商户号，平台零抽成；价格按年度公布，可能调整。
+        </p>
+      </section>
+
+      {/* ===== ⑦ FAQ ===== */}
+      <FaqSection faqs={ZH_FAQS} heading="常见问题" />
+
+      {/* ===== ⑧ Bottom CTA ===== */}
+      <section className="final">
+        <h2>开一家自己的点单小程序。</h2>
+        <div className="cta-row" style={{justifyContent: 'center'}}>
+          <a className="btn btn-primary" href={CONTACT}>
+            联系我们开店
+          </a>
+        </div>
+      </section>
+
+      {/* ===== Footer ===== */}
+      <footer className="lp-footer">
+        <a href={CONTACT}>联系我们</a>
+        <a href="/terms">服务条款</a>
+        <a href="/privacy">隐私政策</a>
+        <span className="copy">© ccleeai.com</span>
+      </footer>
+    </>
+  );
+}
+
+/* ===== 页面外壳：按站点语言分流（en=英文网页店面版 / zh=中文小程序版） ===== */
+
+export default function StoreOrderPage(): React.ReactElement {
+  const {
+    i18n: {currentLocale},
+  } = useDocusaurusContext();
+  const isZh = currentLocale === 'zh';
+
+  const title = isZh
+    ? 'Store Order — 微信小程序点单系统 · 自提 · 配送 · 预订'
+    : 'Store Order — Your own online ordering page. Zero commission.';
+  const description = isZh
+    ? '商家自有微信小程序点单：自提、配送、预订。货款直达你的微信支付商户号，平台零抽成。测试期免费，联系开店。'
+    : 'Take pickup, delivery and pre-orders from your own link. Payments go straight to your Stripe account.';
+  const ogImage = isZh ? '/img/store-order/og-zh.png' : '/img/store-order/og.png';
+
+  const appJsonLd = isZh
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Store Order 微信小程序点单系统',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: '微信小程序',
+        url: 'https://ccleeai.com/store-order/',
+        description,
+        image: 'https://ccleeai.com/img/store-order/og-zh.png',
+        offers: {'@type': 'Offer', price: '1280', priceCurrency: 'CNY'},
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Store Order',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        url: 'https://aidevhub.ai/store-order/',
+        description,
+        image: 'https://aidevhub.ai/img/store-order/og.png',
+        offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+      };
 
   return (
     <Layout title={title} description={description}>
       {/* OG 图（Layout 不透传 image，用 PageMetadata 补；canonical 由站点 i18n url 自动生成） */}
-      <PageMetadata image="/img/store-order/og.png">
+      <PageMetadata image={ogImage}>
         <script type="application/ld+json">{JSON.stringify(appJsonLd)}</script>
       </PageMetadata>
 
       <main className="solp">
-        <div className="wrap">
-          {/* ===== Nav ===== */}
-          <nav className="nav" aria-label="Store Order">
-            <span className="nav-brand">
-              <BreadIcon />
-              Store Order
-            </span>
-            <div className="nav-links">
-              <a href="#features">Features</a>
-              <a href="#pricing">Pricing</a>
-              <a href="#faq">FAQ</a>
-            </div>
-            <div className="nav-cta">
-              <a className="btn btn-ghost btn-sm" href={LOGIN}>
-                Log in
-              </a>
-              <a className="btn btn-primary btn-sm" href={SIGNUP}>
-                Start free
-              </a>
-            </div>
-          </nav>
-
-          {/* ===== ① Hero ===== */}
-          {/* lp-hero/lp-footer：避撞 Infima 全局 .hero/.footer 组件类
-              （深色模式下其背景被 --ifm-hero/footer-*-color 接管成炭黑） */}
-          <header className="lp-hero">
-            <div className="hero-grid">
-              <div>
-                <h1>Your own online ordering page. Zero commission.</h1>
-                <p className="sub">
-                  Take pickup, delivery and pre-orders from your own link. Payments go straight
-                  to your Stripe account.
-                </p>
-                <div className="cta-row">
-                  <a className="btn btn-primary" href={SIGNUP}>
-                    Start free
-                  </a>
-                  <a className="btn btn-ghost" href={LOGIN}>
-                    Merchant log in
-                  </a>
-                </div>
-              </div>
-              <div className="hero-shot">
-                <figure className="phone" style={{margin: 0}}>
-                  <img
-                    src="/img/store-order/shop-mobile.png"
-                    alt="Store Order storefront on a phone: a bakery menu with breads, cakes and drinks and a add-to-order button"
-                    width="780"
-                    height="1688"
-                  />
-                </figure>
-              </div>
-            </div>
-          </header>
-
-          {/* ===== ② Trust strip ===== */}
-          <div className="trust">
-            <span>No commission — keep every sale</span>
-            <span>Paid directly to your Stripe</span>
-            <span>Customers order without an account</span>
-          </div>
-
-          {/* ===== ③ How it works ===== */}
-          <section id="how">
-            <h2>How it works</h2>
-            <div className="steps">
-              {STEPS.map(([t, d], i) => (
-                <div className="step" key={t}>
-                  <b>
-                    <i>{i + 1}.</i> {t}
-                  </b>
-                  <p>{d}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ===== ④ Features ===== */}
-          <section id="features">
-            <h2>Features</h2>
-            <div className="feats">
-              {FEATURES.map(([t, d]) => (
-                <div className="feat" key={t}>
-                  <b>{t}</b>
-                  <span>{d}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ===== ⑥ Pricing ===== */}
-          <section id="pricing">
-            <h2>Pricing</h2>
-            <div className="plans">
-              <div className="plan">
-                <div className="plan-head">
-                  <span className="plan-name">Free</span>
-                  <span className="plan-price">$0 forever</span>
-                </div>
-                <ul>
-                  <li>Full online store</li>
-                  <li>Own Stripe payments</li>
-                  <li>Pickup, delivery &amp; pre-orders</li>
-                  <li>Sound, push &amp; email order alerts</li>
-                  <li>Self-serve</li>
-                </ul>
-                <a className="btn btn-ghost" href={SIGNUP}>
-                  Start free
-                </a>
-              </div>
-              <div className="plan plan-pro">
-                <div className="plan-head">
-                  <span className="plan-name">Pro</span>
-                  <span className="plan-badge">Free during Beta</span>
-                </div>
-                <ul>
-                  <li>Everything in Free</li>
-                  <li>Remove “Powered by”</li>
-                  <li>Custom domain</li>
-                  <li>Multiple locations</li>
-                </ul>
-                <a className="btn btn-primary" href={SIGNUP}>
-                  Join the Beta
-                </a>
-              </div>
-            </div>
-            <p className="beta-note">
-              Beta: the first 20 stores get all Pro features free through Dec 31, 2027. We’ll
-              notify you 30 days before Beta ends.
-            </p>
-          </section>
-
-          {/* ===== ⑦ FAQ ===== */}
-          <section id="faq">
-            <h2>FAQ</h2>
-            <div className="faq">
-              {FAQS.map(([q, a]) => (
-                <div className="qa" key={q}>
-                  <b>{q}</b>
-                  <p>{a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ===== ⑧ Bottom CTA ===== */}
-          <section className="final">
-            <h2>Open your store today.</h2>
-            <div className="cta-row" style={{justifyContent: 'center'}}>
-              <a className="btn btn-primary" href={SIGNUP}>
-                Start free
-              </a>
-            </div>
-          </section>
-
-          {/* ===== Footer ===== */}
-          <footer className="lp-footer">
-            <a href={`${APP}/terms`}>Terms</a>
-            <a href={`${APP}/privacy`}>Privacy</a>
-            <a href={`${APP}/refund`}>Refund</a>
-            <a href={LOGIN}>Merchant log in</a>
-            <span className="copy">© aidevhub.ai</span>
-          </footer>
-        </div>
+        <div className="wrap">{isZh ? <ZhContent /> : <EnContent />}</div>
       </main>
     </Layout>
   );
