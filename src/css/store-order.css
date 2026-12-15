@@ -175,3 +175,35 @@
 .solp .lp-footer a:hover { color: var(--brand); }
 .solp .lp-footer .copy { margin-left: auto; }
 @media (max-width: 720px) { .solp .lp-footer .copy { margin-left: 0; } }
+
+/* ============ 深色模式（站点 [data-theme='dark']，对齐 products 页深色色板） ============
+   底 #181824 / 卡片 #1e1e2a（ProductListRow dark:bg 同源）；文字 gray-300/400；
+   紫色强调提亮一档（400/500）保对比度；暖色产品截图不变，深底上同样成立 */
+[data-theme='dark'] .solp {
+  --bg: #181824;
+  --card: #1e1e2a;
+  --surface: #1e1e2a;
+  --ink: #f3f4f6;   /* gray-100 */
+  --body: #d1d5db;  /* gray-300，12:1 */
+  --muted: #9ca3af; /* gray-400，6.6:1 */
+  --brand: #c084fc; /* purple-400，链接/强调 8:1 */
+  --line: #374151;  /* gray-700 */
+  --line-strong: #4b5563; /* gray-600 */
+  color-scheme: dark;
+}
+
+/* H1 渐变提亮：紫 400→500，深底两端 ≥4.6:1 */
+[data-theme='dark'] .solp h1 {
+  background-image: linear-gradient(90deg, #c084fc, #a855f7);
+}
+
+/* Beta 徽章：紫 500/20 底 + 紫 300 字（站点深色下拉同惯用形） */
+[data-theme='dark'] .solp .plan-badge {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.2);
+}
+
+/* 手机 mockup：深底加浓投影 */
+[data-theme='dark'] .solp .phone {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
