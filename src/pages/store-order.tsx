@@ -553,14 +553,6 @@ function ZhContent(): React.ReactElement {
           </a>
         </div>
       </section>
-
-      {/* ===== Footer ===== */}
-      <footer className="lp-footer">
-        <a href={CONTACT}>联系我们</a>
-        <a href="/terms">服务条款</a>
-        <a href="/privacy">隐私政策</a>
-        <span className="copy">© ccleeai.com</span>
-      </footer>
     </>
   );
 }
