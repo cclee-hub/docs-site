@@ -205,7 +205,7 @@ function EnContent(): React.ReactElement {
           <div className="hero-shot">
             <figure className="phone" style={{margin: 0}}>
               <img
-                src="/img/store-order/shop-mobile.png"
+                src="/img/store-order/shop-mobile.webp"
                 alt="Store Order storefront on a phone: a bakery menu with breads, cakes and drinks and a add-to-order button"
                 width="780"
                 height="1688"
@@ -314,17 +314,39 @@ const ZH_FEATURES: ReadonlyArray<readonly [string, string]> = [
   ['店主与店员分工', '店主邀请店员一键进店；营收报表随时看。'],
 ];
 
+// FAQ 问题来源（2026-12-16 百度联想词，执行日志标注，页面不写来源）：
+// #1 [real-search] 微信小程序点单抽点多少
+// #2 [real-search] 扫码点单系统多少钱（另证：微信小程序开发一个多少钱）
+// #3 [ai-generated] 内容提取（材料清单，来自 wxpay-setup.md）
+// #4 [real-search] 微信小程序点单怎么开通
+// #5 [ai-generated] 内容提取
+// #6 [real-search] 微信小程序点单怎么退款
+// #7 [ai-generated] 内容提取（另证：微信小程序店铺怎么开）
 const ZH_FAQS: ReadonlyArray<readonly [string, string]> = [
-  ['货款怎么结算？', '顾客支付直达你自己的微信支付商户号，平台不经手货款、零抽成。'],
+  [
+    '微信小程序点单抽点多少？',
+    '平台 0 抽成：顾客支付直达你自己的微信支付商户号，平台不经手货款、不参与分账。',
+  ],
+  [
+    '扫码点单系统多少钱？',
+    '标准版 ¥1,280/年（1 家门店），专业版 ¥2,980/年（≤5 家门店）；现处测试期，免费开店体验，正式上线后按年付费。',
+  ],
   [
     '开店需要准备什么？',
     '个体工商户执照与法人身份证（开通微信支付用，审核约 1–3 个工作日）；微信认证费 300 元/年由商家自付（微信官方收取）。',
   ],
-  ['顾客要装什么吗？', '不用。顾客在微信里打开你的小程序即可点单、支付。'],
-  ['订单不想要了怎么办？', '店主可以拒单，系统自动全额退款给顾客。'],
+  [
+    '微信小程序点单怎么开通？',
+    '三步：平台开店链接登记门店信息 → 开通微信支付（审核约 1–3 个工作日）→ 小程序里领店主邀请码，上架商品即可营业。',
+  ],
+  ['顾客要装什么吗？', '不用，一个 App 都不用装。顾客在微信里扫码打开你的小程序即可点单、微信支付。'],
+  [
+    '微信小程序点单怎么退款？',
+    '付款前顾客可直接取消订单；已付款订单店主拒单后，货款 100% 原路自动退回，无需申请。',
+  ],
   [
     '谁来帮我开店？',
-    '平台发开店链接与支付配置表单，全程图文指引；隐私保护指引可由平台代配置，开发者直接服务。',
+    '平台发开店链接与支付配置表单，全程图文指引，开发者直接服务；店主邀请码当场发放，48 小时内有效。',
   ],
 ];
 
@@ -352,17 +374,17 @@ const ZH_PLAN_PRO: ReadonlyArray<string> = [
 // 顾客端走查-甜品暖色主题 / 商家端绿色主题均为小程序内置门店主题
 const ZH_SHOTS_CUSTOMER: ReadonlyArray<readonly [string, string, string]> = [
   [
-    '/img/store-order/mp-menu.png',
+    '/img/store-order/mp-menu.webp',
     '小程序点单菜单：门店营业时间、预订提示、商品分类与规格价格',
     '顾客微信里扫码即进你的小程序，菜单直接看',
   ],
   [
-    '/img/store-order/mp-detail.png',
+    '/img/store-order/mp-detail.webp',
     '商品详情：选规格（大杯/中杯）、加料（珍珠/椰果）、备注留言',
     '选规格、加料、留言，一份一价',
   ],
   [
-    '/img/store-order/mp-checkout.png',
+    '/img/store-order/mp-checkout.webp',
     '确认订单：到店自提或商家配送，选日期时段，提交订单微信支付',
     '自提或配送，选好时段，微信支付',
   ],
@@ -370,12 +392,12 @@ const ZH_SHOTS_CUSTOMER: ReadonlyArray<readonly [string, string, string]> = [
 
 const ZH_SHOTS_MERCHANT: ReadonlyArray<readonly [string, string, string]> = [
   [
-    '/img/store-order/mp-manage-orders.png',
+    '/img/store-order/mp-manage-orders.webp',
     '订单管理：全部/待接单/进行中/已完成筛选，接单或拒单退款按钮',
     '新订单提醒进来：接单，或拒单（自动全额退款）',
   ],
   [
-    '/img/store-order/mp-manage-products.png',
+    '/img/store-order/mp-manage-products.webp',
     '商品管理：上架/下架、改价、库存与售罄、现做提前天数设置',
     '上下架、改价、标售罄，店员也能管',
   ],
@@ -453,7 +475,7 @@ function ZhContent(): React.ReactElement {
           <div className="hero-shot">
             <figure className="phone" style={{margin: 0}}>
               <img
-                src="/img/store-order/mp-menu.png"
+                src="/img/store-order/mp-menu.webp"
                 alt="Store Order 微信小程序点单菜单：门店营业时间、预订提示、商品分类与规格价格，底部有购物车栏"
                 width="348"
                 height="752"
@@ -551,10 +573,10 @@ export default function StoreOrderPage(): React.ReactElement {
   const isZh = currentLocale === 'zh';
 
   const title = isZh
-    ? 'Store Order 门店订单 — 微信小程序点单系统 · 自提 · 配送 · 预订'
+    ? 'Store Order 门店订单 — 微信小程序点单 · 自提 · 配送 · 预订'
     : 'Store Order — Your own online ordering page. Zero commission.';
   const description = isZh
-    ? '商家自有微信小程序点单：自提、配送、预订。货款直达你的微信支付商户号，平台零抽成。测试期免费，联系开店。'
+    ? 'Store Order 门店订单，商家自有微信小程序点单：自提、配送、预订，货款直达你的微信支付商户号，平台零抽成。标准版 ¥1,280/年起，测试期免费，拒单自动全额退款。'
     : 'Take pickup, delivery and pre-orders from your own link. Payments go straight to your Stripe account.';
   const ogImage = isZh ? '/img/store-order/og-zh.png' : '/img/store-order/og.png';
 
@@ -582,11 +604,23 @@ export default function StoreOrderPage(): React.ReactElement {
         offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
       };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: ZH_FAQS.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: {'@type': 'Answer', text: a},
+    })),
+  };
+
   return (
     <Layout title={title} description={description}>
       {/* OG 图（Layout 不透传 image，用 PageMetadata 补；canonical 由站点 i18n url 自动生成） */}
       <PageMetadata image={ogImage}>
-        <script type="application/ld+json">{JSON.stringify(appJsonLd)}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(isZh ? [appJsonLd, faqJsonLd] : appJsonLd)}
+        </script>
       </PageMetadata>
 
       <main className="solp">
