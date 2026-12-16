@@ -153,7 +153,7 @@ const EN_FAQS: ReadonlyArray<readonly [string, string]> = [
   ['Where is Store Order available?', 'Wherever Stripe is supported.'],
   [
     'What happens after Beta?',
-    'The Free plan stays free. Pro features become a paid plan, with 30 days’ notice.',
+    'The Free plan stays free. Pro features become a paid plan — $9.99/month or $99/year — with 30 days’ notice.',
   ],
   ['Do you offer support?', 'Store Order is self-serve. Setup takes minutes.'],
 ];
@@ -255,6 +255,7 @@ function EnContent(): React.ReactElement {
               <span className="plan-name">Pro</span>
               <span className="plan-badge">Free during Beta</span>
             </div>
+            <p className="plan-price">$9.99 / month · $99 / year</p>
             <ul>
               <li>Everything in Free</li>
               <li>Remove “Powered by”</li>
@@ -601,7 +602,7 @@ export default function StoreOrderPage(): React.ReactElement {
         url: 'https://aidevhub.ai/store-order/',
         description,
         image: 'https://aidevhub.ai/img/store-order/og.png',
-        offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+        offers: {'@type': 'Offer', price: '9.99', priceCurrency: 'USD'},
       };
 
   const faqJsonLd = {
