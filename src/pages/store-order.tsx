@@ -5,6 +5,8 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import '../css/store-order.css';
 
 // Store Order 产品介绍页 /store-order：双语言同路由（en 英文网页店面版 / zh 中文微信小程序版）。
+// 中文名「门店订单」（Store Order 直译，2026-12-16 定档）：zh 品牌=E文品牌+中文名
+// 「Store Order 门店订单」，用于 nav/title/JSON-LD/OG 图。
 // EN 结构与文案按 .loop/20261216-docs-site-store-order-page/copy.md（⑤ Templates 条件节已删：
 // 国际版网页店面未应用两套模板——theme green/warm 仅 CN 小程序消费，见 store-order 仓
 // server/public/shop/shop.js 头注释）。
@@ -414,10 +416,10 @@ function ZhContent(): React.ReactElement {
   return (
     <>
       {/* ===== Nav ===== */}
-      <nav className="nav" aria-label="Store Order 点单">
+      <nav className="nav" aria-label="Store Order 门店订单">
         <span className="nav-brand">
           <BreadIcon />
-          Store Order 点单
+          Store Order 门店订单
         </span>
         <div className="nav-links">
           <a href="#features">功能</a>
@@ -549,7 +551,7 @@ export default function StoreOrderPage(): React.ReactElement {
   const isZh = currentLocale === 'zh';
 
   const title = isZh
-    ? 'Store Order — 微信小程序点单系统 · 自提 · 配送 · 预订'
+    ? 'Store Order 门店订单 — 微信小程序点单系统 · 自提 · 配送 · 预订'
     : 'Store Order — Your own online ordering page. Zero commission.';
   const description = isZh
     ? '商家自有微信小程序点单：自提、配送、预订。货款直达你的微信支付商户号，平台零抽成。测试期免费，联系开店。'
@@ -560,7 +562,7 @@ export default function StoreOrderPage(): React.ReactElement {
     ? {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'Store Order 微信小程序点单系统',
+        name: 'Store Order 门店订单',
         applicationCategory: 'BusinessApplication',
         operatingSystem: '微信小程序',
         url: 'https://ccleeai.com/store-order/',
