@@ -12,6 +12,7 @@ import '../css/store-order.css';
 // - 架构/定价：docs/decisions/store-saas-decisions.md（商家自有小程序、货款进自有商户号、
 //   标准版 ¥1,280 / 专业版 ¥2,980、测试期免费、微信认证费 300/年商家自付、页面注明要求）
 // - 开店流程/角色：docs/merchant-guide/index.md（开店链接、店主邀请码、店员邀请小程序码）
+// - 界面截图：mp-walk 实机走查产物（store-order 仓 .loop/*/shots/，演示门店数据，只读拷贝）
 // - 微信支付：docs/merchant-guide/wxpay-setup.md（JSAPI、1–3 个工作日审核）
 // - 通知：server/src/regions/cn/notify.ts（订阅消息：接单通知/订单状态通知/订单取消通知）
 // - 已实现边界：server/src/routes/（orders/reports/staff/wxpay-* 等）；券/积分/储值卡/
@@ -345,6 +346,69 @@ const ZH_PLAN_PRO: ReadonlyArray<string> = [
   '推广员计划*',
 ];
 
+// 界面一览：mp-walk 实机截图（store-order 仓 .loop 走查产物，演示数据）。
+// 顾客端走查-甜品暖色主题 / 商家端绿色主题均为小程序内置门店主题
+const ZH_SHOTS_CUSTOMER: ReadonlyArray<readonly [string, string, string]> = [
+  [
+    '/img/store-order/mp-menu.png',
+    '小程序点单菜单：门店营业时间、预订提示、商品分类与规格价格',
+    '顾客微信里扫码即进你的小程序，菜单直接看',
+  ],
+  [
+    '/img/store-order/mp-detail.png',
+    '商品详情：选规格（大杯/中杯）、加料（珍珠/椰果）、备注留言',
+    '选规格、加料、留言，一份一价',
+  ],
+  [
+    '/img/store-order/mp-checkout.png',
+    '确认订单：到店自提或商家配送，选日期时段，提交订单微信支付',
+    '自提或配送，选好时段，微信支付',
+  ],
+];
+
+const ZH_SHOTS_MERCHANT: ReadonlyArray<readonly [string, string, string]> = [
+  [
+    '/img/store-order/mp-manage-orders.png',
+    '订单管理：全部/待接单/进行中/已完成筛选，接单或拒单退款按钮',
+    '新订单提醒进来：接单，或拒单（自动全额退款）',
+  ],
+  [
+    '/img/store-order/mp-manage-products.png',
+    '商品管理：上架/下架、改价、库存与售罄、现做提前天数设置',
+    '上下架、改价、标售罄，店员也能管',
+  ],
+];
+
+function ZhShotsSection(): React.ReactElement {
+  return (
+    <section id="screens">
+      <h2>从点单到接单，都在微信里</h2>
+      <p className="sec-sub">以下为小程序实机界面（演示门店数据）。</p>
+      <h3 className="shots-group">顾客在微信里</h3>
+      <div className="shots shots-3">
+        {ZH_SHOTS_CUSTOMER.map(([src, alt, cap]) => (
+          <figure className="shot" key={src}>
+            <img src={src} alt={alt} width="348" height="752" loading="lazy" />
+            <figcaption>{cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <h3 className="shots-group">你在同一个小程序里管理</h3>
+      <div className="shots shots-2">
+        {ZH_SHOTS_MERCHANT.map(([src, alt, cap]) => (
+          <figure className="shot" key={src}>
+            <img src={src} alt={alt} width="348" height="752" loading="lazy" />
+            <figcaption>{cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="shots-note">
+        顾客端与管理端是同一个小程序：你按店主角色进管理页，店员只看自己绑定的门店。
+      </p>
+    </section>
+  );
+}
+
 function ZhContent(): React.ReactElement {
   const CONTACT = '/about';
   return (
@@ -384,27 +448,16 @@ function ZhContent(): React.ReactElement {
               </a>
             </div>
           </div>
-          <aside className="flow-card">
-            <b>点单这样流转</b>
-            <div className="flow-item">
-              <i>1</i>顾客扫码进你的小程序
-            </div>
-            <div className="flow-item">
-              <i>2</i>选商品、下单
-            </div>
-            <div className="flow-item">
-              <i>3</i>微信支付，货款直达你的商户号
-            </div>
-            <div className="flow-item">
-              <i>4</i>你在小程序接单（拒单自动全额退款）
-            </div>
-            <div className="flow-item">
-              <i>5</i>自提取货 / 配送 / 到店核销预订
-            </div>
-            <p className="flow-note">
-              顾客端与管理端是同一个小程序：你按店主角色进管理页，店员只看自己绑定的门店。
-            </p>
-          </aside>
+          <div className="hero-shot">
+            <figure className="phone" style={{margin: 0}}>
+              <img
+                src="/img/store-order/mp-menu.png"
+                alt="Store Order 微信小程序点单菜单：门店营业时间、预订提示、商品分类与规格价格，底部有购物车栏"
+                width="348"
+                height="752"
+              />
+            </figure>
+          </div>
         </div>
       </header>
 
@@ -418,6 +471,9 @@ function ZhContent(): React.ReactElement {
 
       {/* ===== ④ Features ===== */}
       <FeatsSection feats={ZH_FEATURES} heading="核心功能" />
+
+      {/* ===== ⑤ 界面一览（mp-walk 实机截图） ===== */}
+      <ZhShotsSection />
 
       {/* ===== ⑥ Pricing ===== */}
       <section id="pricing">

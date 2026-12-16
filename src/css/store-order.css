@@ -1,5 +1,6 @@
-/* Store Order 落地页（英文站单页 /store-order）—— 站点设计系统（紫罗兰/冷白，与
-   products 页 ProductListRow 同语言：紫渐变 #9333EA→#7E22CE、gray-50 卡片、slate 边框）
+/* Store Order 落地页（双语单页 /store-order：en=英文网页店面版 / zh=中文小程序版）
+   —— 站点设计系统（紫罗兰/冷白，与 products 页 ProductListRow 同语言：
+   紫渐变 #9333EA→#7E22CE、gray-50 卡片、slate 边框）
    全部选择器挂 .solp 前缀，不污染站点主题；CSP 禁外链字体，走系统字体栈 */
 
 .solp {
@@ -94,28 +95,31 @@
 .solp .phone img { display: block; width: 100%; height: auto; border-radius: 16px; }
 @media (max-width: 400px) { .solp .phone { transform: none; } }
 
-/* 中文版 hero 右栏：点单流程卡（代替英文版手机截图——小程序实机截图未采集，
-   不造产品假图；文字化流程即产品叙事） */
-.solp .flow-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-  padding: 26px 28px; justify-self: center; width: 100%; max-width: 420px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+/* 中文版：界面一览（mp-walk 实机截图；顾客端暖色主题/商家端绿色主题为
+   小程序内置门店主题，在冷调页面上自然成为产品实感焦点） */
+.solp .shots-group {
+  font-size: 15px; font-weight: 700; color: var(--ink);
+  margin: 28px 0 14px;
 }
-.solp .flow-card > b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 12px; }
-.solp .flow-item {
-  display: flex; align-items: baseline; gap: 12px;
-  padding: 8px 0; font-size: 14.5px; color: var(--body);
+.solp .shots { display: grid; gap: 20px; justify-items: center; }
+.solp .shots-3 { grid-template-columns: repeat(3, 1fr); }
+.solp .shots-2 { grid-template-columns: repeat(2, 1fr); max-width: 700px; }
+@media (max-width: 760px) {
+  .solp .shots-3, .solp .shots-2 { grid-template-columns: repeat(2, 1fr); }
 }
-.solp .flow-item i {
-  flex: none; width: 22px; height: 22px; line-height: 22px; text-align: center;
-  border-radius: 999px; font-style: normal; font-size: 12.5px; font-weight: 700;
-  color: var(--brand); background: rgba(147, 51, 234, 0.1);
-  font-variant-numeric: tabular-nums; position: relative; top: 2px;
+@media (max-width: 460px) {
+  .solp .shots-3, .solp .shots-2 { grid-template-columns: 1fr; }
 }
-.solp .flow-note {
-  margin: 12px 0 0; padding-top: 14px; border-top: 1px dashed var(--line);
-  font-size: 13px; color: var(--muted);
+.solp .shot { margin: 0; text-align: center; }
+.solp .shot img {
+  width: 100%; max-width: 250px; height: auto; display: inline-block;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
+.solp .shot figcaption {
+  margin: 10px auto 0; font-size: 13.5px; color: var(--muted); max-width: 30ch;
+}
+.solp .shots-note { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); }
 
 /* ============ Trust strip ============ */
 .solp .trust {
@@ -230,15 +234,10 @@
   background: rgba(168, 85, 247, 0.2);
 }
 
-/* 手机 mockup：深底加浓投影 */
+/* 手机 mockup + 界面截图：深底加浓投影 */
 [data-theme='dark'] .solp .phone {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
 }
-
-/* 流程卡（中文版 hero）：深底投影加深；步骤号芯片底紫 0.18 */
-[data-theme='dark'] .solp .flow-card {
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
-}
-[data-theme='dark'] .solp .flow-item i {
-  background: rgba(168, 85, 247, 0.18);
+[data-theme='dark'] .solp .shot img {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
 }
